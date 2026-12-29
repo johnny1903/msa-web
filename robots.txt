@@ -1,0 +1,6 @@
+# robots.txt — MSA Safety & Environment Services
+# Sau khi gắn tên miền thật, thay "https://yourdomain.com" bằng tên miền của công ty.
+User-agent: *
+Allow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml

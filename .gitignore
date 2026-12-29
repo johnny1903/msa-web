@@ -1,0 +1,8 @@
+# Exclude raw backup archives and unprocessed downloads from the public website repo
+resource/
+Resource/
+*.zip
+*.tmp
+_tmp_*
+.DS_Store
+Thumbs.db

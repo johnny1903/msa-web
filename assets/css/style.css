@@ -1,0 +1,227 @@
+/* MSA Safety & Environment Services — Design System Styles */
+:root {
+  --msa-green: #116B36;
+  --msa-green-dark: #0C4F28;
+  --msa-green-light: #198746;
+  --msa-green-soft: #EEF5F1;
+  --msa-sage: #9BC2AA;
+  --msa-gold: #F2C94C;
+  --msa-gold-dark: #D4A82A;
+  --msa-bg: #FFFFFF;
+  --msa-surface: #F5F8F6;
+  --msa-ink: #1E2421;
+  --msa-muted: #4B5852;
+  --msa-border: #D9E4DD;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  color: var(--msa-ink);
+  background-color: var(--msa-bg);
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature 45-degree geometric cuts inspired by Canva portfolio */
+.clip-hero-photo {
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.clip-corner-tr {
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+
+.clip-corner-bl {
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.clip-diagonal-band {
+  clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%);
+}
+
+.clip-team-rail {
+  clip-path: polygon(0 0, 100% 6%, 100% 94%, 0 100%);
+}
+
+@media (max-width: 1023px) {
+  .clip-hero-photo {
+    clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+  }
+  .clip-diagonal-band {
+    clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
+  }
+}
+
+/* Solid green rectangular label badge (pages 5–6 style) */
+.msa-badge-title {
+  display: inline-block;
+  background-color: var(--msa-green);
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.15rem;
+  border-radius: 2px;
+}
+
+/* Sage horizontal divider under section titles */
+.msa-divider {
+  width: 68px;
+  height: 3px;
+  background-color: var(--msa-sage);
+}
+
+.msa-divider-gold {
+  width: 68px;
+  height: 3px;
+  background-color: var(--msa-gold);
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--msa-gold);
+  outline-offset: 2px;
+}
+
+/* Service card subtle hover */
+.service-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px -12px rgba(17, 107, 54, 0.18);
+  border-color: var(--msa-green);
+}
+
+/* Partner logo tile */
+.partner-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(17, 107, 54, 0.15);
+  border-color: var(--msa-sage);
+}
+
+/* Circular green icon badge (page 11 style) */
+.contact-icon-circle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 9999px;
+  background-color: var(--msa-green);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .modal-panel-animate {
+    animation: none !important;
+  }
+}
+
+/* Flag language switcher */
+.flag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  background-color: #FFFFFF;
+}
+
+.flag-btn:hover {
+  opacity: 0.9;
+}
+
+.flag-btn.active {
+  opacity: 1;
+  border-color: var(--msa-green);
+  box-shadow: 0 2px 6px rgba(17, 107, 54, 0.22);
+}
+
+/* Article card thumbnail */
+.article-cover-wrap {
+  aspect-ratio: 16 / 9;
+  background-color: var(--msa-surface);
+  overflow: hidden;
+  border-bottom: 1px solid var(--msa-border);
+}
+
+.article-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .article-cover-wrap img {
+  transform: scale(1.03);
+}
+
+/* Readable modal article body */
+.article-body-rich {
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.article-body-rich p {
+  max-width: 70ch;
+}
+
+.article-body-rich img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Article modal smooth entrance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel-animate {
+  animation: modalFadeIn 0.22s ease-out;
+}
