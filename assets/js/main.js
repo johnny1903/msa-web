@@ -200,8 +200,7 @@
                 <p class="text-sm text-[#4B5852] leading-relaxed line-clamp-3">${a.summary[currentLang]}</p>
               </div>
             </div>
-            <div class="px-5 py-3.5 mt-2 border-t border-[#EEF5F1] flex items-center justify-between">
-              <span class="text-xs text-[#4B5852]">${a.author || "MSA"}</span>
+            <div class="px-5 py-3.5 mt-2 border-t border-[#EEF5F1] flex items-center justify-end">
               <button type="button" data-open-article="${a.id}" class="text-sm font-bold text-[#116B36] hover:text-[#0C4F28] inline-flex items-center gap-1">
                 ${dict.kbReadMore}
               </button>
@@ -232,7 +231,6 @@
     content.innerHTML = `
       <div class="flex flex-wrap items-center gap-2.5 mb-3 pr-20">
         <span class="inline-block px-2.5 py-1 text-xs font-bold bg-[#116B36] text-white rounded-sm">${getTopicLabel(article.topic)}</span>
-        <span class="text-xs text-[#4B5852]">${dict.kbAuthorLabel || "Biên soạn:"} <strong class="text-[#1E2421]">${article.author || "MSA"}</strong></span>
         <span class="text-xs text-[#4B5852]">• ${article.readTime[currentLang]}</span>
       </div>
       <h2 class="text-2xl md:text-[28px] font-extrabold text-[#116B36] leading-tight mb-4">${article.title[currentLang]}</h2>
@@ -251,12 +249,21 @@
     modal.classList.add("flex");
     document.body.style.overflow = "hidden";
 
+    // Always reset scroll position to top of article title
+    const panel = modal.querySelector(".modal-panel-animate");
+    modal.scrollTop = 0;
+    content.scrollTop = 0;
+    if (panel) panel.scrollTop = 0;
+    requestAnimationFrame(() => {
+      modal.scrollTop = 0;
+      content.scrollTop = 0;
+      if (panel) panel.scrollTop = 0;
+    });
+
     // Wire internal cross-article links inside modal content
     content.querySelectorAll("[data-open-article]").forEach((btn) => {
       btn.addEventListener("click", () => {
         openArticleModal(btn.getAttribute("data-open-article"));
-        const panel = modal.querySelector(".modal-panel-animate");
-        if (panel) panel.scrollTop = 0;
       });
     });
   }
@@ -264,6 +271,11 @@
   function closeArticleModal() {
     const modal = document.getElementById("article-modal");
     if (!modal) return;
+    const panel = modal.querySelector(".modal-panel-animate");
+    const content = document.getElementById("article-modal-content");
+    modal.scrollTop = 0;
+    if (panel) panel.scrollTop = 0;
+    if (content) content.scrollTop = 0;
     modal.classList.add("hidden");
     modal.classList.remove("flex");
     document.body.style.overflow = "";

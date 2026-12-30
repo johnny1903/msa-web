@@ -18,6 +18,12 @@
 - **Công nghệ:** **Phương án A — HTML + Tailwind CSS (CDN) + JS thuần**, siêu nhẹ, chạy trực tiếp trên máy (`http://localhost:8080`) trước khi đưa lên host và nối tên miền.
 - **Liên hệ:** Mở trực tiếp **Email (`mailto:`) / Zalo (`https://zalo.me/0838631366`) / Gọi điện (`tel:0838631366`)**.
 - **Nhận diện thị giác:** Xanh lá đậm `#116B36`, xanh hover `#0C4F28`, vàng nhấn an toàn `#F2C94C`, nền trắng `#FFFFFF` / `#F5F8F6`, font `Be Vietnam Pro`, mảng cắt chéo 45°, huy hiệu tiêu đề xanh lá.
+- **Quy tắc trang Kiến thức HSE:**
+  - **Bài viết mới nhất luôn đặt lên đầu** danh sách trong `window.MSA_ARTICLES` (`assets/js/articles.js`).
+  - **Khi mở bài viết mới luôn cuộn về đầu tiêu đề** (`scrollTop = 0`), không giữ vị trí cuộn của bài đọc trước.
+- **Quy tắc tạo & tối ưu ảnh web:**
+  - **Thứ tự ưu tiên agent tạo ảnh:** `Nano Banana (image-generator)` > `Gemini Web Browser` (nếu từ Gemini Web phải cắt bỏ watermark góc dưới phải).
+  - **Luôn nén ảnh trước khi đưa lên web** (ví dụ JPEG `quality=80`, `progressive`, cạnh rộng tối đa ~`1400px`) để giảm dung lượng, tải nhanh nhưng vẫn đảm bảo đủ nét.
 
 ## 3. Việc đã làm / File đã tạo
 - [x] Kết nối Canva đọc đủ 11 trang `"Ho so nang luc MSA"` và xuất PNG độ phân giải cao.
@@ -37,7 +43,11 @@
 - [x] Dựng lại **21 bài viết thật + 56 ảnh thật** từ `resource/HSEinfo_Backup_2026-12-29.zip` vào `assets/js/articles.js` & `assets/images/hse/`.
 - [x] Áp dụng rà soát `/frontend-design` & kiểm thử sạch lỗi trên **Desktop (1440px), Tablet (768px), Mobile (390px)**.
 - [x] Fix lỗi hở khoảng trắng ảnh bên phải trên màn hình rộng (1920px+) cho cả **Hero** và **Giới thiệu** (để ảnh tràn sát mép phải `right-0`), kèm `object-[70%_center]` thấy rõ kỹ sư.
-- [x] Tối ưu SEO đầy đủ trên `index.html` và `kien-thuc.html`: thẻ `<meta>`, Open Graph (Zalo/Facebook preview), Twitter Card, favicon logo MSA, dữ liệu cấu trúc `JSON-LD` (`ProfessionalService` & `CollectionPage`), `fetchpriority="high"` cho ảnh Hero, `robots.txt` và `sitemap.xml`.
+- [x] Fix dòng tên công ty ở mục Liên hệ nằm gọn trên **1 dòng** (`CÔNG TY TNHH DỊCH VỤ AN TOÀN VÀ MÔI TRƯỜNG MSA`).
+- [x] Thay ảnh khóa LOTO bằng ảnh hợp tác thành công (`assets/images/contact-partnership.jpg`) tạo bằng Nano Banana.
+- [x] Bổ sung **3 bài viết mới không trùng** từ `resource/hsetopic.md` (#3 Làm việc trên cao, #15 Căng thẳng công việc, #20 Thiết bị chịu áp lực) kèm **6 ảnh minh họa** tạo bằng Nano Banana — nâng tổng lên **24 bài viết**.
+- [x] Khởi tạo Git local (`main`), tạo `.gitignore` loại bỏ `resource/` và commit sẵn **86 file** sạch (`50184f8`). *(Cần commit thêm bản cập nhật mới trước khi push).*
+- [ ] Push code lên repo `https://github.com/johnny1903/msa-web` và bật **GitHub Pages** (`gh` CLI tải tự động bị mạng chặn kiểm tra chứng chỉ `CRYPT_E_REVOCATION_OFFLINE`).
 - [x] Tạo `walkthrough.md` báo cáo hoàn tất.
 - [ ] *(Tương lai)* Anh Ý thay/thêm bài viết thực tế trong `assets/js/articles.js`; bổ sung tiếng Hàn/Trung từ file Canva `KO VI` & `CN VI` khi cần; đưa lên GitHub Pages hoặc Firebase Hosting và nối tên miền.
 
